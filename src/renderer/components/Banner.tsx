@@ -17,7 +17,7 @@ export function Banner({ compact = false, onClose, pinned = false, onTogglePin, 
       <div className="lx-grid" />
       <div className="lx-banner-inner">
         <div className="lx-orb">
-          <img src="./nexapop-icon.svg" alt="" style={{ width: "100%", height: "100%", display: "block" }} />
+          <img src="./nexapop-icon.png" alt="" style={{ width: "100%", height: "100%", display: "block" }} />
         </div>
         <div className="lx-text">
           <div className="lx-wordmark">Nexapop</div>

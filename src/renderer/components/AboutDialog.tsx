@@ -137,7 +137,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
           className="flex items-center gap-2 border-b px-3 py-2"
           style={{ borderColor: "var(--bx-border)", background: "var(--bx-bar)" }}
         >
-          <img src="./nexapop-icon.svg" alt="" className="h-5 w-5 rounded" />
+          <img src="./nexapop-icon.png" alt="" className="h-5 w-5 rounded" />
           <span className="flex-1 text-[13px] font-semibold" style={{ color: "var(--bx-bar-text)" }}>
             Nexapop
           </span>
@@ -155,7 +155,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         <div className="overflow-y-auto px-6 pb-5 pt-6 text-center">
           {/* App icon */}
           <div className="mx-auto mb-4 h-24 w-24 rounded-[22px] p-[3px]" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--bx-accent) 75%, #ffffff), color-mix(in srgb, var(--bx-accent) 80%, #000000))", boxShadow: "0 6px 24px color-mix(in srgb, var(--bx-accent) 45%, transparent)" }}>
-            <img src="./nexapop-icon.svg" alt="" className="h-full w-full rounded-[19px] bg-white" />
+            <img src="./nexapop-icon.png" alt="" className="h-full w-full rounded-[19px] bg-white" />
           </div>
 
           <div id="about-title" className="text-[26px] font-bold" style={{ color: "var(--bx-text)" }}>

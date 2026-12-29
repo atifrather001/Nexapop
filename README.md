@@ -1,7 +1,7 @@
 # Nexapop
 
-A free, open source pop-up dictionary and translator for Windows, by **NexaSecure Cloud and AI**.
-Ctrl+Right-click a word in any app to see its meaning, synonyms and Urdu or Arabic translation.
+Nexapop is a free, open source popup dictionary and translator for Windows, by **NexaSecure Cloud and AI**.
+Ctrl+Right-click a word in any app to see its English meaning, synonyms and pronunciation, and its Urdu or Arabic translation.
 
 **[Download Nexapop](https://atifrather001.github.io/nexapop/)**
 

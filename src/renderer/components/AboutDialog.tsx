@@ -238,6 +238,16 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
             {copied ? "Copied" : "Copy version info"}
           </button>
 
+          {/* Company logo: dark lettering, so the picture keeps its own white background in the dark theme too */}
+          <img
+            src="./company-logo.webp"
+            alt="NexaSecureAI"
+            width={194}
+            height={91}
+            className="mx-auto mt-4 rounded-lg border"
+            style={{ borderColor: "var(--bx-border)" }}
+          />
+
           {/* Footer */}
           <div className="mt-4 space-y-1 text-[12px]" style={{ color: "var(--bx-muted)" }}>
             <div>© {new Date().getFullYear()} {PUBLISHER}</div>

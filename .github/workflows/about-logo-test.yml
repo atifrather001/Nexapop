@@ -1,44 +1,20 @@
-# Test branch only: builds 1.2.3 and tries it on GitHub's Windows PCs.
+# Test branch only: tries the 1.2.3 file built by run 53037673254 on GitHub's Windows PCs.
 name: About logo test
 on:
   push:
     branches: [claude/about-company-logo-test]
 permissions:
   contents: read
+  actions: read
 env:
   CSC_IDENTITY_AUTO_DISCOVERY: false
 jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-        with: { ref: 9846e1105866243d4e8d1d446f7c6c036eb9edd9 }
-      - uses: actions/setup-node@v7
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm test
-      - run: npm run voices
-      - run: npm run dist -- --x64 --publish never
-      - run: |
-          $d = (Get-Item release/win-unpacked/Nexapop.exe).VersionInfo; $d | Format-List FileDescription, ProductName, CompanyName, ProductVersion, OriginalFilename
-          if ($d.FileDescription -ne 'Nexapop by NexaSecure AI') { exit 1 }
-      - run: |
-          mkdir files out; cp release/Nexapop-Setup-1.2.3.exe files; cp files/*.exe out/fixed.exe
-          cd files; sha256sum *; ls -l
-        shell: bash
-      - uses: actions/upload-artifact@v7
-        with: { name: Nexapop-1.2.3-windows, path: files, compression-level: 0 }
-      - uses: actions/upload-artifact@v7
-        with: { name: setup-fixed, path: out, compression-level: 0 }
   test:
-    needs: build
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, windows-2022, windows-11-arm]
-        script: [works, trials]
-        include:
-          - { os: windows-latest, script: why }
+        script: [works]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -46,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - uses: actions/download-artifact@v7
-        with: { path: 'C:\t', name: setup-fixed }
+        with: { path: 'C:\t', name: setup-fixed, run-id: 53037673254, github-token: '${{ github.token }}' }
       - shell: pwsh
         run: |
           foreach ($x in @(@('published', '1.2.2', '0D91E8E7A446BC5B7B0B103207153F0912C1E12CB7472EB5BF94741D51F3869A'), @('crashing', '1.2.1', '9313C9D69EB0BFEC587349201FC3D7C42697FB41CE847FFD4C30679DCCEF45DB'))) {

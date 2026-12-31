@@ -33,7 +33,7 @@ const look = await run(`
   const mid = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
   return { natural: [i.naturalWidth, i.naturalHeight], shown: [r.width, r.height], inside: r.left >= p.left && r.right <= p.right && r.top >= p.top && r.bottom <= p.bottom, centred: Math.abs((r.left + r.right) / 2 - (p.left + p.right) / 2) < 12,
     order: before.getBoundingClientRect().bottom <= r.top && r.bottom <= after.getBoundingClientRect().top, onTop: mid === i, version: D.textContent.includes("Version ${version}") };`);
-check("the logo is between the version details and the small print", !!look && look.natural[0] === 776 && Math.round(look.shown[0]) === 194 && Math.round(look.shown[1]) === 91 && look.inside && look.centred && look.order && look.onTop && look.version, look);
+check("the logo is between the version details and the small print", !!look && look.natural[0] === 776 && Math.round(look.shown[0]) === 194 && Math.abs(look.shown[1] - 91) < 2 /* its border adds about 1 */ && look.inside && look.centred && look.order && look.onTop && look.version, look);
 
 if (data === "new") {
   // Pictures first, before anything is pressed. "tall" makes the page taller so the whole screen fits in one picture.

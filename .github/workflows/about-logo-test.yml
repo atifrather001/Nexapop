@@ -1,0 +1,64 @@
+# Test branch only: builds 1.2.3 and tries it on GitHub's Windows PCs.
+name: About logo test
+on:
+  push:
+    branches: [claude/about-company-logo-test]
+permissions:
+  contents: read
+env:
+  CSC_IDENTITY_AUTO_DISCOVERY: false
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: 9846e1105866243d4e8d1d446f7c6c036eb9edd9 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run voices
+      - run: npm run dist -- --x64 --publish never
+      - run: |
+          $d = (Get-Item release/win-unpacked/Nexapop.exe).VersionInfo; $d | Format-List FileDescription, ProductName, CompanyName, ProductVersion, OriginalFilename
+          if ($d.FileDescription -ne 'Nexapop by NexaSecure AI') { exit 1 }
+      - run: |
+          mkdir files out; cp release/Nexapop-Setup-1.2.3.exe files; cp files/*.exe out/fixed.exe
+          cd files; sha256sum *; ls -l
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with: { name: Nexapop-1.2.3-windows, path: files, compression-level: 0 }
+      - uses: actions/upload-artifact@v7
+        with: { name: setup-fixed, path: out, compression-level: 0 }
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-2022, windows-11-arm]
+        script: [works, trials]
+        include:
+          - { os: windows-latest, script: why }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v7
+        with: { path: 'C:\t', name: setup-fixed }
+      - shell: pwsh
+        run: |
+          foreach ($x in @(@('published', '1.2.2', '0D91E8E7A446BC5B7B0B103207153F0912C1E12CB7472EB5BF94741D51F3869A'), @('crashing', '1.2.1', '9313C9D69EB0BFEC587349201FC3D7C42697FB41CE847FFD4C30679DCCEF45DB'))) {
+            curl.exe -sSL -o "C:\t\$($x[0]).exe" "https://github.com/atifrather001/nexapop/releases/download/v$($x[1])/Nexapop-Setup-$($x[1]).exe"
+            if ((Get-FileHash "C:\t\$($x[0]).exe").Hash -ne $x[2]) { throw "wrong file for $($x[1])" }
+          }
+          Get-FileHash C:\t\*.exe | Format-List Path, Hash
+      - shell: powershell
+        run: test/setup-crash/${{ matrix.script }}.ps1
+      - if: always() && matrix.script == 'works'
+        uses: actions/upload-artifact@v7
+        with: { name: 'pictures-${{ matrix.os }}', path: 'C:\pictures' }
+      - if: always() && matrix.script == 'works'
+        shell: bash
+        run: for f in /c/pictures/about-*.png; do echo "PICTURE $(basename $f)"; base64 -w 6000 "$f"; echo "PICTURE END"; done

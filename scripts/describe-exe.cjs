@@ -1,5 +1,7 @@
 // Since version 26, electron-builder names the program after productName alone. This puts the full
 // description from package.json back, so Task Manager keeps showing "Nexapop by NexaSecure AI".
+// It runs as "afterSign" because the builder writes its own text just before that. If Nexapop ever gets a
+// signing certificate, this has to go: changing the program after signing breaks the signature.
 const fs = require("node:fs");
 const path = require("node:path");
 const { NtExecutable, NtExecutableResource, Resource } = require("resedit");

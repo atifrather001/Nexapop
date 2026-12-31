@@ -86,7 +86,7 @@
         "to": "voices"
       }
     ],
-    "afterPack": "scripts/describe-exe.cjs",
+    "afterSign": "scripts/describe-exe.cjs",
     "npmRebuild": false,
     "asarUnpack": [
       "node_modules/sherpa-onnx-*/**"

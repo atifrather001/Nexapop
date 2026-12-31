@@ -19,6 +19,7 @@ function Check($where, $version) {
   if ($e.Count -ne 1) { throw "there are $($e.Count) entries in Installed apps" }
   if ($e[0].DisplayVersion -ne $version) { throw "it is $($e[0].DisplayVersion)" }
   $v = (Get-Item "$($dirs[$where])\Nexapop.exe").VersionInfo; if ($v.ProductVersion -notlike "$version*") { throw "the file is $($v.ProductVersion)" }
+  if ($v.FileDescription -ne 'Nexapop by NexaSecure AI') { throw "the description is $($v.FileDescription)" }
   $desk = if ($where -eq 'me') { [Environment]::GetFolderPath('Desktop') } else { [Environment]::GetFolderPath('CommonDesktopDirectory') }
   $menu = if ($where -eq 'me') { [Environment]::GetFolderPath('Programs') } else { [Environment]::GetFolderPath('CommonPrograms') }
   foreach ($l in "$desk\Nexapop.lnk", "$menu\Nexapop.lnk") { if (-not (Test-Path $l)) { throw "no shortcut at $l" } }

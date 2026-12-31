@@ -1,0 +1,22 @@
+# Helper branch only: puts the tested 1.2.2 installer on a draft release. It never publishes.
+name: Draft 1.2.2
+on:
+  push:
+    branches: [claude/draft-1.2.2]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: Nexapop-1.2.2-windows, path: files, run-id: 53019020390, github-token: '${{ github.token }}' }
+      - run: |
+          echo "0d91e8e7a446bc5b7b0b103207153f0912c1e12cb7472eb5bf94741d51f3869a  files/Nexapop-Setup-1.2.2.exe" | sha256sum -c
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name' | grep -qx v1.2.2 && { echo "there is a 1.2.2 already"; exit 1; }
+          gh release create v1.2.2 files/Nexapop-Setup-1.2.2.exe --draft --target f95a94ee302d289332cb9fc0083e5b26ee4d65b9 --title "Nexapop 1.2.2" --notes-file docs-draft/release-1.2.2.md

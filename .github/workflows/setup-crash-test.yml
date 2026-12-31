@@ -12,13 +12,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-        with: { ref: 772325b7a4d2fae2a808d541cc764ad348a0cf5d }
+        with: { ref: f95a94ee302d289332cb9fc0083e5b26ee4d65b9 }
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
       - run: npm run voices
       - run: npm run dist -- --x64 --publish never
+      - run: |
+          $d = (Get-Item release/win-unpacked/Nexapop.exe).VersionInfo; $d | Format-List FileDescription, ProductName, CompanyName, ProductVersion, OriginalFilename
+          if ($d.FileDescription -ne 'Nexapop by NexaSecure AI') { exit 1 }
       - run: |
           mkdir files out; cp release/Nexapop-Setup-1.2.2.exe files; cp files/*.exe out/fixed.exe
           cd files; sha256sum *; ls -l
